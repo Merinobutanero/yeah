@@ -1,0 +1,17 @@
+{
+  "name": "Personal OS 2027",
+  "short_name": "Personal OS",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f3f8",
+  "theme_color": "#8c7cf0",
+  "description": "Tu espacio personal para hábitos y seguimiento educativo.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

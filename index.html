@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f3f8"><meta name="description" content="Tu espacio personal para hábitos, bienestar y seguimiento educativo.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Personal OS · 2027</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">P</div><div><b>personal os</b><small>YOUR YEAR, YOUR WAY</small></div></div>
+  <div class="side-label">ESPACIO</div>
+  <button class="nav active" data-page="personal"><span>◫</span> Personal</button>
+  <button class="nav subnav" data-page="constancia"><span>▦</span> Mapa de constancia</button>
+  <button class="nav" data-page="trading"><span>⌁</span> Trading journal</button>
+  <button class="nav" data-page="ajustes"><span>⚙</span> Ajustes</button>
+  <div class="sidebar-bottom"><div class="mini-profile"><div class="avatar">✦</div><div><b>Mi espacio</b><small>2027 · edición personal</small></div></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow" id="todayLong">TU ESPACIO PERSONAL</div><h1 id="pageTitle">Personal</h1></div><div class="top-actions"><span class="date-pill" id="datePill"></span><button class="icon-btn" id="settingsShortcut" aria-label="Ajustes">⚙</button></div></header>
+
+<section class="page active" id="page-personal">
+  <div class="welcome"><div><div class="eyebrow">TU RESUMEN DE HOY</div><h2 id="welcomeTitle">Un nuevo día, nuevas posibilidades.</h2><p id="welcomeDate" class="muted"></p></div><div class="welcome-orb">✧</div></div>
+  <div class="stats-grid">
+    <article class="stat-card"><span class="stat-label">Hábitos completados</span><strong id="habitDone">0/0</strong><small id="habitPct">Empieza con un pequeño paso</small></article>
+    <article class="stat-card"><span class="stat-label">Constancia semanal</span><strong id="weekPct">0%</strong><small>Últimos 7 días</small></article>
+    <article class="stat-card"><span class="stat-label">Días registrados</span><strong id="daysLogged">0</strong><small>Este año</small></article>
+    <article class="stat-card"><span class="stat-label">Estado de ánimo</span><strong id="moodStat">—</strong><small>Último check-in</small></article>
+  </div>
+  <div class="content-grid">
+    <article class="panel habits-panel"><div class="panel-head"><div><div class="eyebrow">RUTINA</div><h3>Hábitos de hoy</h3></div><button class="text-btn" id="addHabitBtn">＋ Añadir</button></div><div id="habitList" class="habit-list"></div></article>
+    <article class="panel checkin-panel"><div class="panel-head"><div><div class="eyebrow">BIENESTAR</div><h3>Check-in diario</h3></div><span class="tag">HOY</span></div>
+      <form id="checkinForm" class="checkin-form">
+        <label>¿Cómo te encuentras hoy?<div class="mood-row" id="moodOptions"><button type="button" data-value="Genial">😄</button><button type="button" data-value="Bien">🙂</button><button type="button" data-value="Normal">😐</button><button type="button" data-value="Bajo">😕</button><button type="button" data-value="Difícil">😔</button></div></label>
+        <div class="two-fields"><label> Energía <select id="energy"><option value="">Seleccionar</option><option>Muy alta</option><option>Alta</option><option>Media</option><option>Baja</option><option>Muy baja</option></select></label><label>Estrés <select id="stress"><option value="">Seleccionar</option><option>Muy bajo</option><option>Bajo</option><option>Medio</option><option>Alto</option><option>Muy alto</option></select></label></div>
+        <div class="two-fields"><label>Sueño (horas)<input id="sleep" type="number" min="0" max="24" step=".5" placeholder="Ej. 8"></label><label>Agua (vasos)<input id="water" type="number" min="0" max="30" placeholder="Ej. 6"></label></div>
+        <label>Movimiento / actividad<input id="movement" placeholder="Paseo, deporte, descanso..."></label>
+        <label>¿Qué ha ido bien hoy?<textarea id="good" rows="2" placeholder="Un pequeño logro, algo que agradeces..."></textarea></label>
+        <label>¿Qué quieres mejorar mañana?<textarea id="improve" rows="2" placeholder="Una intención realista para mañana..."></textarea></label>
+        <label>Nota libre<textarea id="note" rows="2" placeholder="Lo que quieras recordar de hoy..."></textarea></label>
+        <button class="primary-btn" type="submit">Guardar check-in</button><p class="form-msg" id="checkinMsg"></p>
+      </form>
+    </article>
+  </div>
+  <article class="panel activity-panel"><div class="panel-head"><div><div class="eyebrow">PROGRESO</div><h3>Actividad diaria</h3></div><button class="text-btn" data-goto="constancia">Ver mapa completo ↗</button></div><div class="activity-summary"><div><strong id="activityDays">0</strong><span>días activos este año</span></div><div class="activity-bars" id="activityBars"></div></div></article>
+</section>
+
+<section class="page" id="page-constancia">
+  <div class="section-intro"><div class="eyebrow">TU PROGRESO A LARGO PLAZO</div><h2>Mapa de constancia</h2><p class="muted">Consulta tu actividad durante el año y detecta tus ritmos.</p></div>
+  <div class="panel"><div class="panel-head"><div><h3>Constancia anual</h3><p class="muted">Cada cuadro representa un día.</p></div><div class="year-select"><button id="prevYear">‹</button><b id="heatYear">2027</b><button id="nextYear">›</button></div></div><div id="heatmap" class="heatmap"></div><div class="legend"><span>Menos</span><i></i><i></i><i></i><i></i><span>Más actividad</span></div></div>
+  <div class="stats-grid compact"><article class="stat-card"><span class="stat-label">Días con actividad</span><strong id="heatActive">0</strong></article><article class="stat-card"><span class="stat-label">Mejor racha</span><strong id="bestStreak">0 días</strong></article><article class="stat-card"><span class="stat-label">Media semanal</span><strong id="heatWeekly">0%</strong></article></div>
+  <div class="panel"><div class="panel-head"><div><h3>Actividad por mes</h3><p class="muted">Días en los que registraste actividad.</p></div></div><div id="monthActivity" class="month-grid"></div></div>
+</section>
+
+<section class="page" id="page-trading">
+  <div class="section-intro"><div class="eyebrow">SEGUIMIENTO EDUCATIVO · REGISTROS MANUALES</div><h2>Trading journal</h2><p class="muted">Calendario de resultados de simulación y aprendizaje. No ejecuta operaciones ni se conecta a brokers.</p></div>
+  <div class="stats-grid"><article class="stat-card"><span class="stat-label">Resultado anual</span><strong id="yearPnl">0,00 €</strong><small>Registros introducidos</small></article><article class="stat-card"><span class="stat-label">Días registrados</span><strong id="tradeDays">0</strong><small>Con resultado</small></article><article class="stat-card"><span class="stat-label">Mes positivo</span><strong id="positiveMonths">0</strong><small>Meses en positivo</small></article><article class="stat-card"><span class="stat-label">Mes seleccionado</span><strong id="monthPnl">0,00 €</strong><small id="monthLabel">—</small></article></div>
+  <div class="panel"><div class="panel-head calendar-head"><div><div class="eyebrow">CALENDARIO ANUAL</div><h3 id="calendarTitle">Enero 2027</h3></div><div class="calendar-controls"><button id="prevMonth">‹</button><button id="todayMonth">Hoy</button><button id="nextMonth">›</button><button class="primary-btn small" id="addTrade">＋ Añadir registro</button></div></div><div class="calendar-weekdays"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="calendar-grid" id="tradeCalendar"></div><div class="calendar-legend"><span><i class="positive-dot"></i> Positivo</span><span><i class="negative-dot"></i> Negativo</span><span><i class="neutral-dot"></i> Sin registro</span></div></div>
+  <div class="panel"><div class="panel-head"><div><h3>Registros del mes</h3><p class="muted">Resultados manuales por fecha.</p></div></div><div id="tradeList" class="trade-list"></div></div>
+</section>
+
+<section class="page" id="page-ajustes">
+  <div class="section-intro"><div class="eyebrow">PERSONALIZACIÓN</div><h2>Ajustes</h2><p class="muted">Adapta tu espacio a tu gusto.</p></div>
+  <div class="settings-grid">
+    <article class="panel"><h3>Apariencia</h3><p class="muted">Elige el modo de visualización.</p><div class="setting-row"><div><b>Modo de interfaz</b><small>Claro u oscuro</small></div><select id="modeSelect"><option value="light">Claro</option><option value="dark">Oscuro</option></select></div>
+      <div class="setting-row"><div><b>Color de acento</b><small>Aplica el tema a botones, detalles y gráficas.</small></div></div><div class="theme-options" id="themeOptions">
+      <button data-theme="violet"><i style="--swatch:#8c7cf0"></i><span>Lavanda</span></button><button data-theme="blue"><i style="--swatch:#5797e8"></i><span>Océano</span></button><button data-theme="green"><i style="--swatch:#4ca88b"></i><span>Salvia</span></button><button data-theme="rose"><i style="--swatch:#d77d9e"></i><span>Rosa</span></button><button data-theme="amber"><i style="--swatch:#d49a4b"></i><span>Ámbar</span></button><button data-theme="mono"><i style="--swatch:#737985"></i><span>Grafito</span></button></div>
+      <div class="setting-row"><div><b>Tamaño de letra</b><small>Ajusta la lectura en toda la aplicación.</small></div><select id="fontSize"><option value="small">Pequeño</option><option value="normal">Normal</option><option value="large">Grande</option></select></div>
+    </article>
+    <article class="panel"><h3>Datos y privacidad</h3><p class="muted">Los datos se guardan en este navegador.</p><div class="setting-actions"><button class="secondary-btn" id="exportData">Exportar copia JSON</button><label class="secondary-btn file-label">Importar copia JSON<input type="file" id="importData" accept="application/json"></label></div><p class="muted tiny">Si borras los datos del navegador o cambias de dispositivo, puedes perder el contenido. Exporta una copia periódicamente.</p></article>
+  </div>
+</section>
+</main>
+</div>
+
+<dialog id="habitDialog"><form method="dialog" id="habitForm"><div class="dialog-head"><h3>Nuevo hábito</h3><button class="icon-btn" value="cancel">×</button></div><label>Nombre del hábito<input id="habitName" maxlength="40" placeholder="Ej. Leer 20 minutos" required></label><div class="dialog-actions"><button class="secondary-btn" value="cancel">Cancelar</button><button class="primary-btn" id="saveHabit" value="default">Añadir hábito</button></div></form></dialog>
+<dialog id="tradeDialog"><form method="dialog" id="tradeForm"><div class="dialog-head"><h3>Registro de simulación</h3><button class="icon-btn" value="cancel">×</button></div><label>Fecha<input id="tradeDate" type="date" required></label><label>Activo / mercado<input id="tradeAsset" placeholder="Ej. Índice / activo de práctica"></label><label>Resultado (€)<input id="tradeResult" type="number" step=".01" placeholder="Ej. 25 o -10" required></label><label>Aprendizaje / notas<textarea id="tradeNotes" rows="3" placeholder="¿Qué has aprendido?"></textarea></label><div class="dialog-actions"><button class="secondary-btn" value="cancel">Cancelar</button><button class="primary-btn" id="saveTrade" value="default">Guardar registro</button></div></form></dialog>
+<script src="app.js"></script>
+</body></html>
